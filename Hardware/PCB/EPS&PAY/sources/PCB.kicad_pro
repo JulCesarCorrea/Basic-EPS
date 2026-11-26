@@ -766,7 +766,7 @@
           "show": false
         }
       ],
-      "filter_string": "C",
+      "filter_string": "R",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
@@ -814,7 +814,7 @@
         "uuid": "ebc0af11-4757-422b-8f60-80679a57ff22"
       }
     ],
-    "used_designators": "U1,U3",
+    "used_designators": "C12-22,C51,C53-58,C61-69,#FLG15,R7-12,R56-58,R60,R62-64,U1-3,D2,L2-3,#PWR1-4,#PWR29-36,#PWR82-83,#PWR107-112,#PWR114-122,TH1",
     "variants": []
   },
   "sheets": [

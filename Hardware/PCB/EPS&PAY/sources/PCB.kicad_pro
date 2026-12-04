@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -588,7 +588,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.0,
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.5
@@ -603,7 +603,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 2.0,
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.5
@@ -766,7 +766,7 @@
           "show": false
         }
       ],
-      "filter_string": "R",
+      "filter_string": "TH1",
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
@@ -814,7 +814,7 @@
         "uuid": "ebc0af11-4757-422b-8f60-80679a57ff22"
       }
     ],
-    "used_designators": "C12-22,C51,C53-58,C61-69,#FLG15,R7-12,R56-58,R60,R62-64,U1-3,D2,D9,L2-3,#PWR1-4,#PWR29-36,#PWR82-83,#PWR89,#PWR104,#PWR107-112,#PWR114-122,TH1",
+    "used_designators": "U4,R13",
     "variants": []
   },
   "sheets": [

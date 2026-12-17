@@ -4076,7 +4076,7 @@
 		)
 		(uuid "2f30d49c-3b85-4874-81d5-6bf63a0d2927")
 	)
-	(text "DADOS DO CONVERSOR\n\nCI: TPS54620RGYR\nTopologia: Buck síncrono\nVIN nominal: 7,4 V\nVIN máximo: 8,4 V\nVOUT: 5,088 V\nIOUT máximo: 5,5 A\nfSW: 480 kHz\nL: 4,7 µH\nPWRGD: sem conexão\n"
+	(text "DADOS DO CONVERSOR\n\nCI: TPS54620RGYR\nTopologia: Buck síncrono\nVIN nominal: 7,4 V\nVIN máximo: 8,4 V\nVOUT: 5,004 V\nIOUT máximo: 5,5 A\nfSW: 480 kHz\nL: 4,7 µH\nPWRGD: sem conexão\n"
 		(exclude_from_sim no)
 		(at -91.186 -93.726 0)
 		(effects
@@ -4087,7 +4087,7 @@
 		)
 		(uuid "4553f7de-1a6b-41f1-99b3-88b576565b61")
 	)
-	(text "1. TENSÃO DE SAÍDA - DIVISOR DE FEEDBACK (VSENSE)\n\nEquação:\nVOUT = VREF × (1 + Rtop/Rbottom)\n\nVREF = 0,8 V\nRtop (R5) = 31,2 kΩ\nRbottom (R6) = 10 kΩ\n\nVOUT = 0,8 × (1 + 31,2/10)\nVOUT = 3,296 V\n\n2. FREQUÊNCIA DE CHAVEAMENTO - RESISTOR RT\n\nEquação do datasheet:\nRT(kΩ) = 48000 × fSW(kHz)^(-0,997)\n\nPara fSW = 300 kHz:\nRT = 48000 × 300^(-0,997)\nRT ≈ 162,7 kΩ\n\nValor utilizado: R1 = 160 kΩ\nFrequência estimada: fSW ≈ 305 kHz\nTempo de condução: tON = (VOUT/VIN)/fSW = 1,31 µs (mínimo do CI: 135 ns)\n"
+	(text "1. TENSÃO DE SAÍDA - DIVISOR DE FEEDBACK (VSENSE)\n\nEquação:\nVOUT = VREF × (1 + Rtop/Rbottom)\n\nVREF = 0,8 V\nRtop (R5) = 31,2 kΩ\nRbottom (R6) = 10 kΩ\n\nVOUT = 0,8 × (1 + 31,2/10)\nVOUT = 3,296 V\n\n2. FREQUÊNCIA DE CHAVEAMENTO - RESISTOR RT\n\nEquação do datasheet:\nRT(kΩ) = 48000 × fSW(kHz)^(-0,997)\n\nPara fSW = 480 kHz:\nRT = 48000 × 480^(-0,997)\nRT ≈ 100 kΩ\n\nValor utilizado: R1 = 100 kΩ\nFrequência estimada: fSW ≈ 480 kHz\nTempo de condução: tON = (VOUT/VIN)/fSW = 818 ns (mínimo do CI: 135 ns)\n"
 		(exclude_from_sim no)
 		(at 300.736 89.154 0)
 		(effects
@@ -4109,7 +4109,7 @@
 		)
 		(uuid "63847764-2f2b-4e9c-9ece-35a053a7034d")
 	)
-	(text "BUCK BOOST 3.3V"
+	(text "BUCK 3.3V"
 		(exclude_from_sim no)
 		(at 283.464 78.74 0)
 		(effects
@@ -4120,7 +4120,18 @@
 		)
 		(uuid "706a0cce-e388-438f-8fdf-2fcdeb04c17e")
 	)
-	(text "BUCK BOOST 5V"
+	(text "3. INDUTOR\n\nKIND = 0,3\nVIN(max) = 8,4 V\nVOUT = 3,3 V\nIOUT = 3,0 A (carga máxima de projeto; carga estimada ≈ 2 A)\nfSW = 480 kHz\n\nEquação:\nLmin = [(VIN(max) - VOUT) / (IOUT × KIND)] × [VOUT / (VIN(max) × fSW)]\nLmin = [(8,4 - 3,3) / (3,0 × 0,3)] × [3,3 / (8,4 × 480kHz)]\nLmin ≈ 4,64 µH\n\nValor selecionado:\nL = 4,7 µH (YSPI1040-4R7M: Isat 9 A, DCR 14,5 mΩ)\n\nOndulação de corrente:\nΔIL = [(VIN(max) - VOUT) / L] × [VOUT / (VIN(max) × fSW)]\nΔIL = [(8,4 - 3,3) / 4,7µH] × [3,3 / (8,4 × 480kHz)]\nΔIL ≈ 0,888 A\n\nCorrente de pico:\nILpeak = IOUT + (ΔIL/2)\nILpeak = 3 + (0,888/2)\nILpeak ≈ 3,44 A\n\nCorrente RMS:\nILrms = √[IOUT² + (ΔIL²/12)]\nILrms = √[3² + (0,888²/12)]\nILrms ≈ 3,01 A\n\nFator de ondulação:\nΔIL/IOUT × 100 = 0,888/3 × 100\n≈ 29,6%\n\nRequisitos do indutor:\nIsat ≥ 8 A (mínimo do limite de corrente do CI; ideal ≥ 11 A)\nIrms > 3 A\nBlindado\nTodos os requisitos foram antendidos"
+		(exclude_from_sim no)
+		(at 426.974 71.12 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left)
+		)
+		(uuid "807883c0-76a3-47ef-8b0c-9cb0d0076901")
+	)
+	(text "BUCK 5V"
 		(exclude_from_sim no)
 		(at 171.958 78.486 0)
 		(effects
@@ -4141,17 +4152,6 @@
 			(justify left)
 		)
 		(uuid "906cf1d6-aa5a-4947-9ac8-444e75fe1eda")
-	)
-	(text "9. REDE DE COMPENSAÇÃO\n\nEquações do datasheet:\nfp_mod = IOUT / (2π × VOUT × COUT)\nfco = √(fp_mod × fSW/2)\nR2 = 2π × fc × VOUT × COUT / (Gm × VREF × VIgm)\nC6 = VOUT × COUT / (IOUT × R2)\n\nDados: Gm = 1300 µA/V, VIgm = 16 A/V, VREF = 0,8 V\n\nValores selecionados com base em COUT efetivo = 88,7 µF:\nfp_mod = 3 / (2π × 3,3 × 88,7µF) ≈ 1,63 kHz\nfco = √(1,63kHz × 150kHz) ≈ 15,6 kHz (R2 teórico ≈ 1,73 kΩ)\nR2 adotado = 2,2 kΩ, o que leva a fc ≈ 19,9 kHz (fSW/fc = 15)\nC6 = 47 nF (zero em ≈ 1,54 kHz)\n\nCom COUT efetivo ≈ 118 µF (4 capacitores): fc ≈ 15 kHz\nCapacitor de polo opcional (em paralelo a R2/C6): não montado"
-		(exclude_from_sim no)
-		(at 421.132 80.264 0)
-		(effects
-			(font
-				(size 1.778 1.778)
-			)
-			(justify left)
-		)
-		(uuid "9351645e-db10-44d6-ba10-4d01317c905a")
 	)
 	(text "2. UVLO - DIVISOR DE HABILITAÇÃO (EN)\n\nParâmetros típicos do datasheet:\nVENrise = 1,21 V\nVENfall = 1,17 V\nIp = 1,15 µA\nIh = 3,4 µA\n\nEquações de projeto:\nR3 = [VSTART × (VENfall/VENrise) - VSTOP] / [Ip × (1 - VENfall/VENrise) + Ih]\nR4 = R3 × VENfall / [VSTOP - VENfall + R3 × (Ip + Ih)]\n\nValores selecionados:\nR3 (VIN-EN) = 332 kΩ\nR4 (EN-GND) = 66,5 kΩ\n\nTensão de desligamento:\nVSTOP = VENfall × (1 + R3/R4) - R3 × (Ip + Ih)\nVSTOP = 1,17 × (1 + 332/66,5) - 332kΩ × 4,55µA\nVSTOP ≈ 5,50 V (≈ 2,75 V por célula)\n\nTensão de partida:\nVSTART = [VSTOP + R3 × (Ip × (1 - VENfall/VENrise) + Ih)] × (VENrise/VENfall)\nVSTART ≈ 6,87 V\n\nHisterese:\nVHYS = VSTART - VSTOP ≈ 1,37 V\n\nTensão no pino EN:\nVEN(VIN = 8,4 V) = 1,40 V\nVEN(VIN = 16,8 V) = 2,80 V (máximo absoluto do pino: 3 V)\n\nObservação: desliga depois do buck de 5 V (VSTOP = 6,01 V)"
 		(exclude_from_sim no)
@@ -4197,7 +4197,7 @@
 		)
 		(uuid "c2221b89-d032-4d01-a12a-d73523dc53eb")
 	)
-	(text "DADOS DO CONVERSOR\n\nCI: TPS54620RGYR\nTopologia: Buck síncrono (MOSFETs integrados, sem diodo externo)\nVIN nominal: 7,4 V\nVIN máximo: 8,4 V\nVOUT: 3,296 V\nIOUT máximo (projeto): 3,0 A (carga estimada ≈ 2 A)\nfSW: 300 kHz\nL: 4,7 µH\nPWRGD: sem conexão (saída em dreno aberto, não utilizada)"
+	(text "DADOS DO CONVERSOR\n\nCI: TPS54620RGYR\nTopologia: Buck síncrono (MOSFETs integrados, sem diodo externo)\nVIN nominal: 7,4 V\nVIN máximo: 8,4 V\nVOUT: 3,296 V\nIOUT máximo (projeto): 3,0 A (carga estimada ≈ 2 A)\nfSW: 480 kHz\nL: 4,7 µH\nPWRGD: sem conexão (saída em dreno aberto, não utilizada)"
 		(exclude_from_sim no)
 		(at 299.466 30.226 0)
 		(effects
@@ -4219,7 +4219,18 @@
 		)
 		(uuid "d6ed8faf-3a67-4514-8f41-77a6b6cf6da0")
 	)
-	(text "1. TENSÃO DE SAÍDA - DIVISOR DE FEEDBACK (VSENSE)\n\nEquação:\nVOUT = VREF × (1 + Rtop/Rbottom)\n\nVREF = 0,8 V\nRtop (R5) = 53,6 kΩ\nRbottom (R6) = 10 kΩ\n\nVOUT = 0,8 × (1 + 53,6/10)\nVOUT = 5,088 V\n\n2. FREQUÊNCIA DE CHAVEAMENTO - RESISTOR RT\n\nEquação do datasheet:\nRT(kΩ) = 48000 × fSW(kHz)^(-0,997)\n\nPara fSW = 480 kHz:\nRT = 48000 × 480^(-0,997)\nRT ≈ 101,8 kΩ\n\nValor utilizado: R1 = 100 kΩ\nFrequência estimada: fSW ≈ 489 kHz (datasheet: 480 kHz\n, faixa 400 a 560 kHz)\nTempo de condução: tON = (VOUT/VIN)/fSW = 1,24 µs \n(mínimo do CI: 135 ns)"
+	(text "4. REDE DE COMPENSAÇÃO\n\nEquações do datasheet:\nfp_mod = IOUT / (2π × VOUT × COUT)\nfco = √(fp_mod × fSW/2)\nR8 = 2π × fc × VOUT × COUT / (Gm × VREF × VIgm)\nC16 = VOUT × COUT / (IOUT × R2)\n\nDados: Gm = 1300 µA/V, VIgm = 16 A/V, VREF = 0,8 V\n\nValores selecionados com base em COUT efetivo = 88,7 µF:\nfp_mod = 3 / (2π × 3,3 × 88,7µF) ≈ 1,63 kHz\nfco = √(1,63kHz × 150kHz) ≈ 15,6 kHz (R2 teórico ≈ 1,73 kΩ)\nR8 adotado = 2,2 kΩ, o que leva a fc ≈ 19,9 kHz (fSW/fc = 15)\nC16 = 47 nF (zero em ≈ 1,54 kHz)\n\nCom COUT efetivo ≈ 118 µF (4 capacitores): fc ≈ 15 kHz\nCapacitor de polo opcional (em paralelo a R2/C6): não montado"
+		(exclude_from_sim no)
+		(at 427.482 158.496 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left)
+		)
+		(uuid "fb49dd67-c722-4fe2-8af6-e302c33be4e7")
+	)
+	(text "1. TENSÃO DE SAÍDA - DIVISOR DE FEEDBACK (VSENSE)\n\nEquação:\nVOUT = VREF × (1 + Rtop/Rbottom)\n\nVREF = 0,8 V\nRtop (R5) = 53,6 kΩ\nRbottom (R6) = 10,2 kΩ\n\nVOUT = 0,8 × (1 + 53,6/10,2)\nVOUT = 5,004 V\n\n2. FREQUÊNCIA DE CHAVEAMENTO - RESISTOR RT\n\nEquação do datasheet:\nRT(kΩ) = 48000 × fSW(kHz)^(-0,997)\n\nPara fSW = 480 kHz:\nRT = 48000 × 480^(-0,997)\nRT ≈ 101,8 kΩ\n\nValor utilizado: R1 = 100 kΩ\nFrequência estimada: fSW ≈ 489 kHz (datasheet: 480 kHz\n, faixa 400 a 560 kHz)\nTempo de condução: tON = (VOUT/VIN)/fSW = 1,24 µs \n(mínimo do CI: 135 ns)"
 		(exclude_from_sim no)
 		(at -52.578 -73.152 0)
 		(effects
@@ -4777,6 +4788,12 @@
 		(uuid "dc25942a-53a8-4ed5-a179-5758d42af0b0")
 	)
 	(junction
+		(at 167.64 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dceff967-fc7b-4cf6-a10f-66fddb7534b6")
+	)
+	(junction
 		(at 144.78 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4807,7 +4824,7 @@
 		(uuid "eb472331-e09f-4a68-908b-83cf0e440e07")
 	)
 	(junction
-		(at 191.77 29.21)
+		(at 190.5 29.21)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ef05e5c4-467f-41e5-bfb0-9e3287dc85d9")
@@ -4817,12 +4834,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f3c50ee8-0e3a-4b91-b64a-2d2ff58bc969")
-	)
-	(junction
-		(at 167.64 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fb08d3b6-fcef-4cf3-8fa9-c936151bc6c6")
 	)
 	(no_connect
 		(at 119.38 29.21)
@@ -4932,7 +4943,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 34.29) (xy 191.77 29.21)
+			(xy 190.5 34.29) (xy 190.5 29.21)
 		)
 		(stroke
 			(width 0)
@@ -5032,7 +5043,7 @@
 	)
 	(wire
 		(pts
-			(xy 186.69 29.21) (xy 191.77 29.21)
+			(xy 185.42 29.21) (xy 190.5 29.21)
 		)
 		(stroke
 			(width 0)
@@ -5134,7 +5145,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 52.07) (xy 167.64 53.34)
+			(xy 167.64 52.07) (xy 167.64 54.61)
 		)
 		(stroke
 			(width 0)
@@ -5267,7 +5278,7 @@
 	)
 	(wire
 		(pts
-			(xy 186.69 29.21) (xy 186.69 30.48)
+			(xy 185.42 29.21) (xy 185.42 30.48)
 		)
 		(stroke
 			(width 0)
@@ -5573,16 +5584,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 44.45) (xy 201.93 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33505cd6-b012-4fd6-acfb-58563371028c")
-	)
-	(wire
-		(pts
 			(xy 59.69 124.46) (xy 59.69 110.49)
 		)
 		(stroke
@@ -5685,7 +5686,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 34.29) (xy 191.77 34.29)
+			(xy 200.66 34.29) (xy 190.5 34.29)
 		)
 		(stroke
 			(width 0)
@@ -6082,7 +6083,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 29.21) (xy 203.2 29.21)
+			(xy 199.39 29.21) (xy 203.2 29.21)
 		)
 		(stroke
 			(width 0)
@@ -6123,7 +6124,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 60.96) (xy 167.64 64.77)
+			(xy 167.64 62.23) (xy 167.64 64.77)
 		)
 		(stroke
 			(width 0)
@@ -6173,7 +6174,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 29.21) (xy 191.77 29.21)
+			(xy 191.77 29.21) (xy 190.5 29.21)
 		)
 		(stroke
 			(width 0)
@@ -6505,6 +6506,16 @@
 			(type default)
 		)
 		(uuid "724b8584-35ae-4521-9a40-f18ece95b5f8")
+	)
+	(wire
+		(pts
+			(xy 201.93 44.45) (xy 201.93 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76abc541-a16d-441b-bf83-8eae6f52f4d0")
 	)
 	(wire
 		(pts
@@ -8595,6 +8606,16 @@
 		)
 		(uuid "1a7e070d-6fff-485c-91d8-c0801ac7be28")
 	)
+	(label "CLK_3.3v"
+		(at 199.39 29.21 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "1a89f463-5c0b-410d-8c3a-e948d3dac890")
+	)
 	(label "G_RBF"
 		(at 190.5 106.68 0)
 		(effects
@@ -8755,6 +8776,16 @@
 		)
 		(uuid "a3183096-6a7e-45af-9728-b3961f4e8ffb")
 	)
+	(label "VSENSE_3.3v"
+		(at 201.93 55.88 270)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab77407b-5acc-4575-9620-fd7e331ebabb")
+	)
 	(label "BTST1"
 		(at 53.34 151.13 180)
 		(effects
@@ -8765,6 +8796,16 @@
 		)
 		(uuid "b262198e-2c43-4a1e-a801-d9d7e72e29c0")
 	)
+	(label "VIN_3.3v"
+		(at 198.12 41.91 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "b53dd46c-e09f-4520-b26b-dc07d520b4d2")
+	)
 	(label "VSENSE_5v"
 		(at 91.44 55.88 270)
 		(effects
@@ -8774,6 +8815,26 @@
 			(justify right bottom)
 		)
 		(uuid "b69431db-d549-409f-a3c2-cff30a5378e3")
+	)
+	(label "COMP_3.3v"
+		(at 231.14 44.45 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8d1749a-9353-4dd0-aca5-46c8a800074e")
+	)
+	(label "SS{slash}TR_3.3v"
+		(at 236.22 41.91 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd2875a6-ce92-4b3c-b46a-fcc84018d9dc")
 	)
 	(label "BOOT_5v"
 		(at 120.65 31.75 0)
@@ -8804,6 +8865,16 @@
 			(justify left bottom)
 		)
 		(uuid "d4b4e78b-441a-4637-9c85-a27e91959b11")
+	)
+	(label "PVIN_3.3v"
+		(at 198.12 36.83 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "d957a8a1-583b-446f-9edd-344e757185fd")
 	)
 	(label "CLK_5v"
 		(at 88.9 29.21 0)
@@ -13255,7 +13326,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 167.64 57.15 180)
+		(at 167.64 58.42 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13265,7 +13336,7 @@
 		(dnp no)
 		(uuid "54a22a11-eb11-4f3b-8dbb-4a33ab6a5e21")
 		(property "Reference" "R6"
-			(at 165.608 59.436 90)
+			(at 165.608 60.706 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13275,8 +13346,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10KΩ"
-			(at 169.926 53.086 90)
+		(property "Value" "10,2 KΩ"
+			(at 169.926 54.356 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13287,7 +13358,7 @@
 			)
 		)
 		(property "Footprint" "EPS_PAY-Footprints:R0603"
-			(at 169.418 57.15 90)
+			(at 169.418 58.42 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13298,7 +13369,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 57.15 0)
+			(at 167.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13309,7 +13380,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 167.64 57.15 0)
+			(at 167.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13319,8 +13390,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
-			(at 167.64 57.15 0)
+		(property "LCSC" "C2933125"
+			(at 167.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14149,7 +14220,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 196.85 29.21 90)
+		(at 195.58 29.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14159,7 +14230,7 @@
 		(dnp no)
 		(uuid "610e44e9-b97a-4b2f-bcba-30038175bc7e")
 		(property "Reference" "R7"
-			(at 193.294 29.21 0)
+			(at 192.024 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14169,8 +14240,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "160KΩ"
-			(at 200.406 27.178 90)
+		(property "Value" "100KΩ"
+			(at 199.136 27.178 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14181,7 +14252,7 @@
 			)
 		)
 		(property "Footprint" "EPS_PAY-Footprints:R0603"
-			(at 196.85 30.988 90)
+			(at 195.58 30.988 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14192,7 +14263,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 196.85 29.21 0)
+			(at 195.58 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14203,7 +14274,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 196.85 29.21 0)
+			(at 195.58 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14213,8 +14284,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C2930068"
-			(at 196.85 29.21 0)
+		(property "LCSC" "C14675"
+			(at 195.58 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15786,7 +15857,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 186.69 30.48 0)
+		(at 185.42 30.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15796,7 +15867,7 @@
 		(dnp no)
 		(uuid "a1b0f5c3-c281-42bc-b41c-0de4109095dc")
 		(property "Reference" "#PWR030"
-			(at 186.69 36.83 0)
+			(at 185.42 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15807,7 +15878,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 186.69 34.29 0)
+			(at 185.42 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15817,7 +15888,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 186.69 30.48 0)
+			(at 185.42 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15828,7 +15899,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 186.69 30.48 0)
+			(at 185.42 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15839,7 +15910,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 186.69 30.48 0)
+			(at 185.42 30.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
